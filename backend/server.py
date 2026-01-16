@@ -338,6 +338,27 @@ async def create_user(user_data: UserCreate, current_user: dict = Depends(requir
     await db.users.insert_one(user_doc)
     return UserResponse(**{k: v for k, v in user_doc.items() if k != "password_hash"})
 
+@api_router.put("/users/{user_id}", response_model=UserResponse)
+async def update_user(user_id: str, user_data: UserCreate, current_user: dict = Depends(require_role(["super_admin", "admin"]))):
+    existing = await db.users.find_one({"id": user_id})
+    if not existing:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    update_data = {
+        "name": user_data.name,
+        "role": user_data.role,
+        "avatar": user_data.avatar
+    }
+    
+    # Only update password if provided
+    if user_data.password:
+        update_data["password_hash"] = get_password_hash(user_data.password)
+    
+    await db.users.update_one({"id": user_id}, {"$set": update_data})
+    
+    updated_user = await db.users.find_one({"id": user_id}, {"_id": 0, "password_hash": 0})
+    return UserResponse(**updated_user)
+
 @api_router.delete("/users/{user_id}")
 async def delete_user(user_id: str, current_user: dict = Depends(require_role(["super_admin"]))):
     result = await db.users.delete_one({"id": user_id})
