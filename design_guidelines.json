@@ -1,0 +1,157 @@
+{
+  "project_name": "Amber Developments",
+  "design_philosophy": {
+    "theme": "Luxury Corporate Real Estate",
+    "mood": "Trustworthy, Premium, Professional, Exclusive",
+    "core_values": [
+      "Clarity",
+      "Elegance",
+      "Functionality"
+    ],
+    "visual_style": "Clean layouts, generous whitespace, burgundy & gold accents, card-based hierarchy"
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Manrope, sans-serif",
+      "body": "Inter, sans-serif",
+      "accent": "Playfair Display, serif"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+      "h2": "text-3xl font-semibold tracking-tight",
+      "h3": "text-2xl font-semibold",
+      "h4": "text-xl font-medium",
+      "body_large": "text-lg leading-relaxed",
+      "body_default": "text-base leading-relaxed text-muted-foreground",
+      "caption": "text-sm text-muted-foreground uppercase tracking-wider"
+    },
+    "instructions": "Use Manrope for all headings to ensure a modern, geometric look. Use Inter for dense data tables and body text for maximum readability. Use Playfair Display sparingly for 'Welcome' messages or high-impact numbers."
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "name": "Amber Burgundy",
+        "hex": "#8B1538",
+        "hsl": "342 74% 31%",
+        "usage": "Primary buttons, active states, key highlights"
+      },
+      "secondary": {
+        "name": "Estate Gold",
+        "hex": "#D4AF37",
+        "hsl": "46 65% 52%",
+        "usage": "Accents, icons, borders, premium badges"
+      },
+      "background": {
+        "name": "Warm Alabaster",
+        "hex": "#FAFAF9",
+        "hsl": "60 9% 98%",
+        "usage": "Main app background"
+      },
+      "sidebar": {
+        "name": "Deep Wine",
+        "hex": "#4A0E2A",
+        "hsl": "332 68% 17%",
+        "usage": "Sidebar background, heavy footers"
+      },
+      "surface": {
+        "name": "Pure White",
+        "hex": "#FFFFFF",
+        "hsl": "0 0% 100%",
+        "usage": "Cards, modals, dropdowns"
+      },
+      "text": {
+        "primary": "#1C1917",
+        "secondary": "#57534E",
+        "muted": "#A8A29E"
+      }
+    },
+    "tailwind_config_instruction": "Update CSS variables in index.css to match these HSL values. Ensure dark mode variables are also configured with deep charcoal backgrounds and muted gold accents."
+  },
+  "layout": {
+    "structure": "Sidebar Layout",
+    "sidebar": {
+      "width": "w-64",
+      "behavior": "Fixed left, collapsible on mobile",
+      "style": "bg-[#4A0E2A] text-white"
+    },
+    "header": {
+      "style": "bg-white/80 backdrop-blur-md border-b border-border/40 sticky top-0 z-50",
+      "elements": "Breadcrumbs (left), User Profile & Notifications (right)"
+    },
+    "grid_system": "Bento Grid (Auto-fit minmax(300px, 1fr))",
+    "spacing": {
+      "container_padding": "p-6 md:p-8 lg:p-10",
+      "card_gap": "gap-6"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#8B1538] hover:bg-[#7A1230] text-white rounded-lg shadow-md transition-all duration-200",
+      "secondary": "bg-white border border-[#D4AF37] text-[#8B1538] hover:bg-[#FFFBF0] rounded-lg",
+      "ghost": "hover:bg-[#F5F5F4] text-[#57534E]"
+    },
+    "cards": {
+      "style": "bg-white rounded-xl border border-border/50 shadow-sm hover:shadow-md transition-shadow duration-300",
+      "header": "border-b border-border/40 p-4",
+      "content": "p-6"
+    },
+    "inputs": {
+      "style": "bg-white border-input focus:ring-2 focus:ring-[#8B1538]/20 focus:border-[#8B1538] rounded-md"
+    },
+    "status_badges": {
+      "success": "bg-emerald-100 text-emerald-700 border-emerald-200",
+      "warning": "bg-amber-100 text-amber-700 border-amber-200",
+      "error": "bg-red-100 text-red-700 border-red-200",
+      "neutral": "bg-stone-100 text-stone-700 border-stone-200"
+    }
+  },
+  "assets": {
+    "images": {
+      "properties": [
+        {
+          "url": "https://images.unsplash.com/photo-1746458258536-b9ee5db20a73?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBtb2Rlcm4lMjBob3VzZSUyMGV4dGVyaW9yJTIwYXJjaGl0ZWN0dXJlfGVufDB8fHx8MTc2ODU2MDkxOXww&ixlib=rb-4.1.0&q=85",
+          "alt": "Luxury Hillside Villa",
+          "category": "exterior"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1766603636562-531bb3e1dda8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBtb2Rlcm4lMjBob3VzZSUyMGV4dGVyaW9yJTIwYXJjaGl0ZWN0dXJlfGVufDB8fHx8MTc2ODU2MDkxOXww&ixlib=rb-4.1.0&q=85",
+          "alt": "Modern Wood & Stone Residence",
+          "category": "exterior"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1758448511320-05d7d28f4298?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBsdXh1cnklMjBhcGFydG1lbnQlMjBpbnRlcmlvciUyMGxpdmluZyUyMHJvb218ZW58MHx8fHwxNzY4NTYwOTIxfDA&ixlib=rb-4.1.0&q=85",
+          "alt": "Ocean View Living Room",
+          "category": "interior"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1757439402190-99b73ac8e807?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBsdXh1cnklMjBhcGFydG1lbnQlMjBpbnRlcmlvciUyMGxpdmluZyUyMHJvb218ZW58MHx8fHwxNzY4NTYwOTIxfDA&ixlib=rb-4.1.0&q=85",
+          "alt": "Modern Kitchen Island",
+          "category": "interior"
+        }
+      ],
+      "avatars": [
+        {
+          "url": "https://images.unsplash.com/photo-1762522927402-f390672558d8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBjb3Jwb3JhdGUlMjBoZWFkc2hvdCUyMHNtaWxpbmd8ZW58MHx8fHwxNzY4NTYwOTIyfDA&ixlib=rb-4.1.0&q=85",
+          "alt": "Male Admin User",
+          "category": "user"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1765005204058-10418f5123c5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBjb3Jwb3JhdGUlMjBoZWFkc2hvdCUyMHNtaWxpbmd8ZW58MHx8fHwxNzY4NTYwOTIyfDA&ixlib=rb-4.1.0&q=85",
+          "alt": "Female Client User",
+          "category": "user"
+        }
+      ]
+    },
+    "icons": "Use Lucide-React icons. Stroke width 1.5px for elegance."
+  },
+  "universal_guidelines": [
+    "Do not use gradients for backgrounds unless it is a very subtle mesh gradient.",
+    "Ensure all interactive elements have a data-testid attribute.",
+    "Use 'sonner' for toast notifications.",
+    "Do not use 'Inter' for headings; use 'Manrope'.",
+    "Maintain a 'Card-less' look for internal dashboard widgets if they are grouped, or use very soft shadows.",
+    "Sidebar must be fixed on the left with the deep burgundy background.",
+    "Charts should use the brand colors: Burgundy for primary data, Gold for secondary, Grey for neutral."
+  ],
+  "instructions_to_main_agent": "1. Install 'lucide-react', 'recharts', 'sonner', 'clsx', 'tailwind-merge'. 2. Update 'index.css' with the provided HSL values. 3. Create a 'Layout' component that includes the Sidebar and Header. 4. Build the Dashboard using the Bento Grid strategy. 5. Use the provided image URLs for dummy data."
+}
