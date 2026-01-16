@@ -46,7 +46,7 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
         )
     return payload
 
-async def require_role(required_roles: list):
+def require_role(required_roles: list):
     async def role_checker(current_user: dict = Depends(get_current_user)):
         if current_user.get("role") not in required_roles:
             raise HTTPException(
@@ -54,4 +54,4 @@ async def require_role(required_roles: list):
                 detail="You don't have permission to access this resource"
             )
         return current_user
-    return role_checker
+    return Depends(role_checker)
