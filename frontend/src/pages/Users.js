@@ -5,7 +5,7 @@ import Badge from '../components/ui/Badge';
 import Input from '../components/ui/Input';
 import { usersAPI } from '../lib/api';
 import { formatDate } from '../lib/utils';
-import { UserPlus, Trash2 } from 'lucide-react';
+import { UserPlus, Trash2, Edit2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 const Users = () => {
