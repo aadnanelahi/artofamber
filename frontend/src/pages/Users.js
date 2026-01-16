@@ -106,6 +106,9 @@ const Users = () => {
       {showForm && (
         <Card data-testid="user-form-card">
           <CardContent className="p-6">
+            <h3 className="text-lg font-semibold mb-4">
+              {editingUser ? 'Edit User' : 'Create New User'}
+            </h3>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -124,16 +127,19 @@ const Users = () => {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     required
+                    disabled={!!editingUser}
                     data-testid="user-email-input"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2">Password</label>
+                  <label className="block text-sm font-medium mb-2">
+                    Password {editingUser && '(leave empty to keep current)'}
+                  </label>
                   <Input
                     type="password"
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    required
+                    required={!editingUser}
                     data-testid="user-password-input"
                   />
                 </div>
@@ -152,8 +158,10 @@ const Users = () => {
                 </div>
               </div>
               <div className="flex gap-3">
-                <Button type="submit" data-testid="user-submit-btn">Create User</Button>
-                <Button type="button" variant="ghost" onClick={() => setShowForm(false)}>
+                <Button type="submit" data-testid="user-submit-btn">
+                  {editingUser ? 'Update User' : 'Create User'}
+                </Button>
+                <Button type="button" variant="ghost" onClick={handleCancel}>
                   Cancel
                 </Button>
               </div>
