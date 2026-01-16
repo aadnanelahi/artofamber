@@ -200,14 +200,24 @@ const Users = () => {
                     </td>
                     <td className="py-3 px-4 text-muted-foreground text-sm">{formatDate(user.created_at)}</td>
                     <td className="py-3 px-4 text-right">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleDelete(user.id)}
-                        data-testid={`delete-user-${user.id}`}
-                      >
-                        <Trash2 size={16} className="text-red-600" />
-                      </Button>
+                      <div className="flex gap-2 justify-end">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleEdit(user)}
+                          data-testid={`edit-user-${user.id}`}
+                        >
+                          <Edit2 size={16} />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleDelete(user.id)}
+                          data-testid={`delete-user-${user.id}`}
+                        >
+                          <Trash2 size={16} className="text-red-600" />
+                        </Button>
+                      </div>
                     </td>
                   </tr>
                 ))}
