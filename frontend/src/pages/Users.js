@@ -38,14 +38,42 @@ const Users = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await usersAPI.create(formData);
-      toast.success('User created successfully');
+      if (editingUser) {
+        // For edit, only send changed fields
+        const updateData = { ...formData };
+        if (!updateData.password) {
+          delete updateData.password; // Don't update password if empty
+        }
+        await usersAPI.update(editingUser.id, updateData);
+        toast.success('User updated successfully');
+      } else {
+        await usersAPI.create(formData);
+        toast.success('User created successfully');
+      }
       setShowForm(false);
+      setEditingUser(null);
       setFormData({ email: '', password: '', name: '', role: 'client' });
       fetchUsers();
     } catch (error) {
       toast.error(error.response?.data?.detail || 'Failed to create user');
     }
+  };
+
+  const handleEdit = (user) => {
+    setEditingUser(user);
+    setFormData({
+      email: user.email,
+      password: '', // Leave empty for security
+      name: user.name,
+      role: user.role
+    });
+    setShowForm(true);
+  };
+
+  const handleCancel = () => {
+    setShowForm(false);
+    setEditingUser(null);
+    setFormData({ email: '', password: '', name: '', role: 'client' });
   };
 
   const handleDelete = async (userId) => {
